@@ -5,7 +5,7 @@ import path from 'node:path'
 import { DATA } from './store.mjs'
 
 const LOCAL = process.env.AUNTY_LOCAL === '1'
-const VOICE = process.env.AUNTY_VOICE || 'regina'
+const VOICE = process.env.AUNTY_VOICE || 'flux-bukola-en' // English with a Yoruba accent
 
 let cache = { at: 0, list: [] }
 async function connections() {
@@ -93,20 +93,16 @@ export async function saveToBox(name, bytes) {
   await call(`${base}/upload/files/content`, { method: 'POST', body: form }).catch(err => { if (err.status !== 409 || !/item_name_in_use/.test(err.message)) throw err })
 }
 
-// ---- YarnGPT: her voice ----
+// ---- Deepgram: her voice and her ears ----
 
 export async function speak(text) {
-  const base = await connector('yarngpt')
+  const base = await connector('deepgram')
   if (!base) return null
-  const res = await call(`${base}/streaming/conversation`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'idempotency-key': crypto.randomUUID() },
-    body: JSON.stringify({ text, voice: VOICE, output_format: 'mp3' }),
+  const res = await call(`${base}/v2/speak?${new URLSearchParams({ model: VOICE, encoding: 'mp3' })}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }),
   })
   return Buffer.from(await res.arrayBuffer())
 }
-
-// ---- Deepgram: her ears ----
 
 // Words Deepgram gets wrong without a hint.
 const WORDS = `how far, how you dey, na true, no be, make I, I wan, I don, I never, e don, dem dey, Aunty, Emeka, Tunde, Chinedu, Ngozi, Chioma, Yetunde, Bisi, Musa, Aisha, abi, abeg, oga, sha, sef, una, wetin, dey, wahala, japa, sapa, no vex, I don tire,

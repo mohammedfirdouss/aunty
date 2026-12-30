@@ -18,7 +18,7 @@ class Refused extends Error {
 }
 
 // Checked and counted in one go, with nothing to wait for, so a crowd arriving together can't slip past.
-// Two at a time, because the voice service allows three and her own visits need one.
+// Two at a time, so nobody waits long and her own visits always get through.
 function enter(who) {
   const now = Date.now()
   for (const [key, at] of last) if (now - at > 12_000) last.delete(key)

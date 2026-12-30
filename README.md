@@ -14,7 +14,7 @@ On her page, anyone can type to her or tap the microphone and talk. She answers 
 | `agent.mjs` | Her personality and the loop |
 | `tools.mjs` | What she can do on a visit: read, remember, correct, forget, check back |
 | `claude.mjs` | Claude Opus 5.6 for visits, Haiku 5.5 for strangers, and a $10 lifetime limit |
-| `services.mjs` | Box (files), YarnGPT (her voice) and Deepgram (her ears) |
+| `services.mjs` | Box (files), Deepgram (her voice and her ears) |
 | `store.mjs` | Her memory on disk |
 | `card.mjs` | The greeting card |
 | `server.mjs` | Her web page, and the limits at the door |
@@ -49,12 +49,11 @@ On a Sprite, add these connectors in the Fly dashboard, then run `node visit.mjs
 - **Box**
 - **Claude**, with an API key
 - **Deepgram**
-- **Custom API** named `yarngpt`, base URL `https://api.yarngpt.ai/api/v1`
 
 | Setting | Default | |
 |---|---|---|
 | `AUNTY_ALLOWANCE` | `10` | Most she may ever spend on Claude, in dollars |
-| `AUNTY_VOICE` | `regina` | YarnGPT voice |
+| `AUNTY_VOICE` | `flux-bukola-en` | Deepgram voice: English with a Yoruba accent |
 | `AUNTY_DATA` | `.data` | Where her memory lives |
 | `AUNTY_LOCAL` | off | `1` uses `sample-box/` instead of Box |
 | `GATEWAY_LIST` | the Sprite's own | Where to find connectors, for tests |

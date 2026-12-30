@@ -201,7 +201,7 @@ h2{font-size:30px}
 </div>
 </div>
 </main>
-<footer>She lives on a Fly.io Sprite, hears with Deepgram and files her cards in Box.<br><a href="https://github.com/mohammedfirdouss/aunty">How she works</a></footer>
+<footer>She lives on a Fly.io Sprite, hears and speaks with Deepgram, and files her cards in Box.<br><a href="https://github.com/mohammedfirdouss/aunty">How she works</a></footer>
 <p id="status" class="quiet" role="status"></p>
 <script type="module">
 const $ = id => document.getElementById(id)
@@ -426,7 +426,7 @@ async function ask(options) {
   const tick = () => {
     const seconds = Math.floor((performance.now() - began) / 1000)
     $('wait').textContent = `${JOKES[Math.floor(seconds / 3) % JOKES.length]}…`
-    $('clock').textContent = `${seconds}s. ${seconds < 16 ? 'She usually takes 8 to 14 seconds.' : 'Longer than usual, but she is coming.'}`
+    $('clock').textContent = `${seconds}s. ${seconds < 21 ? 'She usually takes 10 to 20 seconds.' : 'Longer than usual, but she is coming.'}`
   }
   tick()
   const ticking = setInterval(tick, 500)

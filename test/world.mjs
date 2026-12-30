@@ -5,14 +5,14 @@ import path from 'node:path'
 import http from 'node:http'
 import net from 'node:net'
 
-// A pretend gateway: Box, Claude, YarnGPT and Deepgram. Aunty runs as the real programs, the way a Sprite runs them.
+// A pretend gateway: Box, Claude and Deepgram. Aunty runs as the real programs, the way a Sprite runs them.
 export const reply = { title: 'Your CV', side_eye: 14, voice_note: 'Nine hackathons! And you finished four.', advice: 'Finish one.', card_headline: 'HAPPY <b>DAY</b>!', card_blessing: 'May your code compile & your mother smile', card_shade: 'Emeka finished five' }
 export const use = (...calls) => calls.map(([name, input], i) => ({ type: 'tool_use', id: `c${i}`, name, input }))
 
 export async function world(t, options = {}) {
   const w = {
     data: await mkdtemp(path.join(tmpdir(), 'aunty-')), files: [{ id: '1', type: 'file', name: 'cv.md', sha1: 'a' }],
-    providers: ['box', 'anthropic', 'custom_api', 'deepgram'], folders: [], uploads: [], asked: [], usage: { input_tokens: 1000, output_tokens: 100 },
+    providers: ['box', 'anthropic', 'deepgram'], folders: [], uploads: [], asked: [], usage: { input_tokens: 1000, output_tokens: 100 },
     claude: body => body.tools.length === 1 ? use(['reply', reply]) : body.messages.length === 1 ? use(['read_file', { id: '1' }]) : use(['remember', { fact: 'Tunde must call Mummy' }], ['check_back', { hours: 500, why: 'Did he call?' }], ['reply', reply]),
     ...options,
   }
@@ -23,7 +23,7 @@ export async function world(t, options = {}) {
     const send = (code, value) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(value))
     const at = req.url.split('?')[0]
     if (at === '/list' && w.listDown) return send(503, {})
-    if (at === '/list') return send(200, { connections: w.providers.map(p => ({ provider: p, provider_account_name: p === 'custom_api' ? 'yarngpt' : p, gateway_base_url: `http://127.0.0.1:${gateway.address().port}/${p}` })) })
+    if (at === '/list') return send(200, { connections: w.providers.map(p => ({ provider: p, provider_account_name: p, gateway_base_url: `http://127.0.0.1:${gateway.address().port}/${p}` })) })
     if (at.endsWith('/count_tokens')) return send(200, { input_tokens: w.count?.(JSON.parse(body)) ?? w.tokens ?? 1000 })
     if (at === '/anthropic/v1/messages') {
       const ask = JSON.parse(body)
@@ -35,7 +35,7 @@ export async function world(t, options = {}) {
       if (answer.stop) return send(200, { type: 'message', role: 'assistant', model: ask.model, stop_reason: answer.stop, content: [], usage: w.usage })
       return send(200, { type: 'message', role: 'assistant', model: ask.model, stop_reason: 'tool_use', content: answer, usage: w.usage })
     }
-    if (at === '/custom_api/streaming/conversation') return w.busy-- > 0 ? send(429, {}) : res.end('mp3')
+    if (at === '/deepgram/v2/speak') return w.busy-- > 0 ? send(429, {}) : res.end('mp3')
     if (at === '/deepgram/v1/listen') return w.deaf ? send(400, {}) : send(200, { metadata: { duration: w.seconds ?? 5 }, results: { channels: [{ alternatives: [{ transcript: w.heard ?? 'I will start tomorrow' }] }] } })
     if (at === '/box/2.0/folders/0/items') return send(200, { entries: w.folders })
     if (at === '/box/2.0/folders') { const f = { type: 'folder', id: String(w.folders.length + 7), name: JSON.parse(body).name }; w.folders.push(f); return send(201, f) }
