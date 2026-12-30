@@ -1,10 +1,22 @@
 # Aunty
 
+[![Aunty's page: she gives you side-eye beside a big Tap and talk button](docs/parlour.png)](https://aunty-catbf.sprites.app)
+
+**[Talk to her](https://aunty-catbf.sprites.app)**
+
 A Nigerian aunty who lives on a [Fly Sprite](https://sprites.dev), reads your Box folder and has opinions.
 
 Twice a day she wakes up, opens what is new in **For Aunty**, remembers what matters, and leaves a voice note and a very tacky greeting card in **From Aunty**. If she promised to check on something, she does.
 
 On her page, anyone can type to her or tap the microphone and talk. She answers out loud. Visitors never reach Box or change her memory, and what they say isn't kept.
+
+| She answers out loud | She makes you a card |
+|---|---|
+| <img src="docs/answer.png" width="300" alt="On a phone, Aunty teases someone who used their gym membership twice"> | <img src="docs/card.png" width="420" alt="A rainbow greeting card that says Happy Finishing Season"> |
+
+After each visit, her page shows what she did:
+
+![Her last visit: she opened cv.md and this-week.txt, then left a card](docs/visit.png)
 
 ## How it works
 
